@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RaizesDoNordeste.API/RaizesDoNordeste.API.csproj" />
+    <Project Path="src/RaizesDoNordeste.Aplicacao/RaizesDoNordeste.Aplicacao.csproj" />
+    <Project Path="src/RaizesDoNordeste.Dominio/RaizesDoNordeste.Dominio.csproj" />
+    <Project Path="src/RaizesDoNordeste.Infraestrutura/RaizesDoNordeste.Infraestrutura.csproj" />
+  </Folder>
+</Solution>
