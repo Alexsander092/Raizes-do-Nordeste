@@ -9,6 +9,8 @@ using RaizesDoNordeste.Aplicacao.DTOs.Requisicoes;
 using RaizesDoNordeste.Aplicacao.DTOs.Respostas;
 using RaizesDoNordeste.Aplicacao.Interfaces;
 using RaizesDoNordeste.Dominio.Entidades;
+using RaizesDoNordeste.Dominio.Enums;
+using RaizesDoNordeste.Dominio.Excecoes;
 using RaizesDoNordeste.Dominio.Interfaces;
 
 namespace RaizesDoNordeste.Aplicacao.Servicos
@@ -31,6 +33,14 @@ namespace RaizesDoNordeste.Aplicacao.Servicos
 
         public async Task<UsuarioResposta> RegistrarAsync(CriarUsuarioRequisicao requisicao)
         {
+            if (requisicao.Perfil != PerfilUsuario.CLIENTE)
+            {
+                throw new RegraNegocioException(
+                    403,
+                    "PERFIL_NAO_PERMITIDO",
+                    "O cadastro público permite apenas usuários com o perfil CLIENTE.");
+            }
+
             if (!requisicao.ConsentimentoLgpd)
             {
                 throw new ArgumentException("Consentimento LGPD é obrigatório para cadastro.");
@@ -49,7 +59,7 @@ namespace RaizesDoNordeste.Aplicacao.Servicos
                 Nome = requisicao.Nome,
                 Email = requisicao.Email,
                 SenhaHash = senhaHash,
-                Perfil = requisicao.Perfil,
+                Perfil = requisicao.Perfil!.Value,
                 ConsentimentoLgpd = true,
                 DataConsentimento = DateTime.UtcNow,
                 CriadoEm = DateTime.UtcNow

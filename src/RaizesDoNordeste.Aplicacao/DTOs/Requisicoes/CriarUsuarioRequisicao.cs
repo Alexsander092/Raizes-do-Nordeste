@@ -18,7 +18,7 @@ namespace RaizesDoNordeste.Aplicacao.DTOs.Requisicoes
 
         [Required(ErrorMessage = "O perfil é obrigatório.")]
         [EnumDataType(typeof(PerfilUsuario), ErrorMessage = "Perfil inválido.")]
-        PerfilUsuario Perfil,
+        PerfilUsuario? Perfil,
 
         [Required(ErrorMessage = "O consentimento LGPD é obrigatório.")]
         bool ConsentimentoLgpd

@@ -84,9 +84,9 @@ namespace RaizesDoNordeste.Aplicacao.Servicos
             {
                 UsuarioId = usuarioId,
                 UnidadeId = requisicao.UnidadeId,
-                CanalPedido = requisicao.CanalPedido,
+                CanalPedido = requisicao.CanalPedido!.Value,
                 Status = StatusPedido.AGUARDANDO_PAGAMENTO,
-                FormaPagamento = requisicao.FormaPagamento,
+                FormaPagamento = requisicao.FormaPagamento!.Value,
                 Total = total,
                 CriadoEm = DateTime.UtcNow,
                 Itens = itensPedido
