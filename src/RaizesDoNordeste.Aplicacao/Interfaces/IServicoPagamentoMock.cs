@@ -6,7 +6,10 @@ namespace RaizesDoNordeste.Aplicacao.Interfaces
 {
     public interface IServicoPagamentoMock
     {
-        Task<PagamentoResposta> ProcessarPagamentoAsync(ProcessarPagamentoRequisicao requisicao, int usuarioId);
+        Task<PagamentoResposta> ProcessarPagamentoAsync(
+            ProcessarPagamentoRequisicao requisicao,
+            int usuarioId,
+            string perfilUsuario);
         Task<PagamentoResposta> ObterPagamentoPorPedidoIdAsync(int pedidoId, int usuarioId, string perfilUsuario);
     }
 }

@@ -33,12 +33,23 @@ namespace RaizesDoNordeste.Aplicacao.Servicos
             _servicoAuditoria = servicoAuditoria;
         }
 
-        public async Task<PagamentoResposta> ProcessarPagamentoAsync(ProcessarPagamentoRequisicao requisicao, int usuarioId)
+        public async Task<PagamentoResposta> ProcessarPagamentoAsync(
+            ProcessarPagamentoRequisicao requisicao,
+            int usuarioId,
+            string perfilUsuario)
         {
             var pedido = await _repositorioPedido.ObterPorIdComItensAsync(requisicao.PedidoId);
             if (pedido == null)
             {
                 throw new RegraNegocioException(404, "NAO_ENCONTRADO", "Pedido não encontrado.");
+            }
+
+            if (perfilUsuario == "CLIENTE" && pedido.UsuarioId != usuarioId)
+            {
+                throw new RegraNegocioException(
+                    403,
+                    "ACESSO_NEGADO",
+                    "Você não tem permissão para processar o pagamento deste pedido.");
             }
 
             if (pedido.Status != StatusPedido.AGUARDANDO_PAGAMENTO)

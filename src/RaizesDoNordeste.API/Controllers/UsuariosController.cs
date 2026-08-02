@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +26,7 @@ namespace RaizesDoNordeste.API.Controllers
 
             if (usuario == null)
             {
-                return NotFound(new { message = "Usuário não encontrado." });
+                throw new KeyNotFoundException("Usuário não encontrado.");
             }
 
             return Ok(new UsuarioResposta(

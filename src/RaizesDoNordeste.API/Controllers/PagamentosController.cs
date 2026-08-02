@@ -23,7 +23,8 @@ namespace RaizesDoNordeste.API.Controllers
         public async Task<ActionResult<PagamentoResposta>> Processar([FromBody] ProcessarPagamentoRequisicao requisicao)
         {
             var usuarioId = ObterUsuarioIdLogado();
-            var resposta = await _servicoPagamento.ProcessarPagamentoAsync(requisicao, usuarioId);
+            var perfil = ObterPerfilUsuarioLogado();
+            var resposta = await _servicoPagamento.ProcessarPagamentoAsync(requisicao, usuarioId, perfil);
             return Ok(resposta);
         }
 

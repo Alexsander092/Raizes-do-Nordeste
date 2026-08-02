@@ -158,14 +158,12 @@ namespace RaizesDoNordeste.Aplicacao.Servicos
 
             var statusAnterior = pedido.Status;
 
-            if (statusAnterior == StatusPedido.CANCELADO)
+            if (!TransicaoDeStatusPermitida(statusAnterior, novoStatus))
             {
-                throw new RegraNegocioException(409, "ESTADO_INVALIDO", "Não é possível alterar o status de um pedido cancelado.");
-            }
-
-            if (statusAnterior == StatusPedido.ENTREGUE)
-            {
-                throw new RegraNegocioException(409, "ESTADO_INVALIDO", "Não é possível alterar o status de um pedido já entregue.");
+                throw new RegraNegocioException(
+                    409,
+                    "TRANSICAO_STATUS_INVALIDA",
+                    $"Não é permitido alterar o pedido de {statusAnterior} para {novoStatus}.");
             }
 
             pedido.Status = novoStatus;
@@ -198,14 +196,17 @@ namespace RaizesDoNordeste.Aplicacao.Servicos
                 throw new RegraNegocioException(403, "ACESSO_NEGADO", "Você não tem permissão para cancelar este pedido.");
             }
 
-            if (pedido.Status == StatusPedido.ENTREGUE)
-            {
-                throw new RegraNegocioException(409, "ESTADO_INVALIDO", "Não é possível cancelar um pedido já entregue.");
-            }
-
             if (pedido.Status == StatusPedido.CANCELADO)
             {
                 return await MapearParaRespostaAsync(pedido);
+            }
+
+            if (pedido.Status != StatusPedido.AGUARDANDO_PAGAMENTO)
+            {
+                throw new RegraNegocioException(
+                    409,
+                    "CANCELAMENTO_NAO_PERMITIDO",
+                    "O pedido só pode ser cancelado antes da aprovação do pagamento.");
             }
 
             var statusAnterior = pedido.Status;
@@ -224,6 +225,17 @@ namespace RaizesDoNordeste.Aplicacao.Servicos
             );
 
             return await MapearParaRespostaAsync(pedido);
+        }
+
+        private static bool TransicaoDeStatusPermitida(StatusPedido statusAtual, StatusPedido novoStatus)
+        {
+            return (statusAtual, novoStatus) switch
+            {
+                (StatusPedido.PAGO, StatusPedido.EM_PREPARO) => true,
+                (StatusPedido.EM_PREPARO, StatusPedido.PRONTO) => true,
+                (StatusPedido.PRONTO, StatusPedido.ENTREGUE) => true,
+                _ => false
+            };
         }
 
         private Task<PedidoResposta> MapearParaRespostaAsync(Pedido pedido)
